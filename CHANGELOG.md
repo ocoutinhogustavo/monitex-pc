@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.1.1
+
+- Logo do Monitex PC nos executáveis, no ícone da bandeja, na janela do configurador e no painel (favicon).
+- Resumo do diagnóstico preserva siglas ("CPU sobrecarregada" em vez de "cpu sobrecarregada").
+
 ## 0.1.0 — primeira versão
 
 - Coleta contínua (1 amostra/s): CPU (total e por núcleo, DPC, interrupções, fila), memória, discos,

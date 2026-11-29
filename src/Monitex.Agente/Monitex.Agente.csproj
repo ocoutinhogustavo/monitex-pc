@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\Monitex.Config\Monitex.Config.csproj" />
@@ -11,9 +11,15 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Monitex.Agente</RootNamespace>
+    <ApplicationIcon>..\..\assets\monitex.ico</ApplicationIcon>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ServerGarbageCollection>false</ServerGarbageCollection>
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Ícone em vários tamanhos para a bandeja e a janela. -->
+    <EmbeddedResource Include="..\..\assets\monitex.ico" LogicalName="Monitex.ico" />
+  </ItemGroup>
 
 </Project>

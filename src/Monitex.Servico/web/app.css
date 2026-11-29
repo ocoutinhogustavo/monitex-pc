@@ -30,7 +30,7 @@ p { margin: 0 0 8px; }
 /* ---------- topo ---------- */
 .topo { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 24px;
   padding: 10px 24px; background: rgba(11, 11, 11, 0.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--borda); }
-.marca { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.marca { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; white-space: nowrap; flex-shrink: 0; }
 .abas { display: flex; gap: 2px; }
 .abas button { background: none; border: 0; color: var(--texto-2); padding: 7px 12px; border-radius: 8px; font: inherit; cursor: pointer; }
 .abas button:hover { background: var(--superficie); color: var(--texto); }

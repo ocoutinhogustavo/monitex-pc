@@ -187,20 +187,11 @@ internal sealed partial class ContextoAgente : ApplicationContext
         ExitThread();
     }
 
-    /// <summary>Ícone desenhado em código (sem arquivo): círculo com um "pulso".</summary>
+    /// <summary>Logo do Monitex no tamanho de ícone pequeno do sistema (bandeja), lido do .ico embutido.</summary>
     private static Icon CriarIcone()
     {
-        using var bmp = new Bitmap(32, 32);
-        using (var g = Graphics.FromImage(bmp))
-        {
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.Clear(Color.Transparent);
-            using var fundo = new SolidBrush(Color.FromArgb(255, 32, 36, 44));
-            g.FillEllipse(fundo, 1, 1, 30, 30);
-            using var caneta = new Pen(Color.FromArgb(255, 94, 234, 212), 3f) { LineJoin = LineJoin.Round };
-            g.DrawLines(caneta, new PointF[] { new(5, 17), new(11, 17), new(14, 9), new(18, 24), new(21, 17), new(27, 17) });
-        }
-        return Icon.FromHandle(bmp.GetHicon());
+        using var s = typeof(ContextoAgente).Assembly.GetManifestResourceStream("Monitex.ico")!;
+        return new Icon(s, SystemInformation.SmallIconSize);
     }
 
     /// <summary>Janela invisível que só recebe WM_HOTKEY.</summary>

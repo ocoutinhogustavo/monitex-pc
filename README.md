@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/imagens/logo.png" alt="Logo do Monitex PC" width="140">
+
 # Monitex PC
 
 **Descubra _por que_ o seu PC engasgou, e não só _que_ ele engasgou.**

@@ -327,18 +327,10 @@ public sealed class JanelaPrincipal : Form
         return f;
     }
 
-    /// <summary>Mesmo desenho do ícone do agente (círculo com "pulso").</summary>
+    /// <summary>Logo do Monitex (o .ico embutido traz todos os tamanhos; a janela escolhe o adequado).</summary>
     private static Icon Icone()
     {
-        using var bmp = new Bitmap(32, 32);
-        using (var g = Graphics.FromImage(bmp))
-        {
-            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            using var fundo = new SolidBrush(Color.FromArgb(32, 36, 44));
-            g.FillEllipse(fundo, 1, 1, 30, 30);
-            using var caneta = new Pen(Color.FromArgb(94, 234, 212), 3f) { LineJoin = System.Drawing.Drawing2D.LineJoin.Round };
-            g.DrawLines(caneta, new PointF[] { new(5, 17), new(11, 17), new(14, 9), new(18, 24), new(21, 17), new(27, 17) });
-        }
-        return Icon.FromHandle(bmp.GetHicon());
+        using var s = typeof(JanelaPrincipal).Assembly.GetManifestResourceStream("Monitex.ico")!;
+        return new Icon(s);
     }
 }

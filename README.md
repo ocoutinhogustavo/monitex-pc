@@ -137,8 +137,7 @@ As configurações ficam em `C:\ProgramData\Monitex\config.json`.
 O diagnóstico compara, para cada métrica: **antes** (média de ~55 s a 5 s antes), **durante** (pior
 valor), **depois** (média de 5 s a 30 s depois) e **normal** (mediana da última hora sem eventos). A
 confiança sobe quando o recurso fica anormal *só* durante o engasgo e cai quando ele já estava anormal
-antes e depois (condição crônica). Detalhes técnicos, limites e resultados de validação:
-[docs/DECISOES.md](docs/DECISOES.md).
+antes e depois (condição crônica).
 
 ## Privacidade
 

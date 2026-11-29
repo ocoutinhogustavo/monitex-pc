@@ -1,0 +1,41 @@
+name: Problema (bug)
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar! **Antes de colar logs ou capturas de tela, revise-os:** eles podem conter o nome
+        do seu computador, nomes de programas abertos e títulos de janelas. Apague o que não quiser expor.
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu
+      description: O que você fez, o que esperava e o que aconteceu de fato.
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Monitex PC
+      placeholder: "0.1.0 (aparece no configurador, aba Instalação)"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Versão do Windows
+      placeholder: "Windows 10 22H2 / Windows 11 24H2"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Processador e placa de vídeo (opcional)
+      description: "Ajuda em problemas de sensores. Exemplo: Ryzen 5 5600, GTX 1050 Ti."
+  - type: textarea
+    id: log
+    attributes:
+      label: Trecho do log (opcional, revise antes)
+      description: "Arquivo C:\\ProgramData\\Monitex\\logs\\monitex.log. Cole só as linhas relevantes."
+      render: text

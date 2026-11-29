@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Monitex.Agente/Monitex.Agente.csproj" />
+    <Project Path="src/Monitex.Coletor/Monitex.Coletor.csproj" />
+    <Project Path="src/Monitex.Config/Monitex.Config.csproj" />
+    <Project Path="src/Monitex.Configurador/Monitex.Configurador.csproj" />
+    <Project Path="src/Monitex.Nucleo/Monitex.Nucleo.csproj" />
+    <Project Path="src/Monitex.Servico/Monitex.Servico.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Monitex.Testes/Monitex.Testes.csproj" />
+  </Folder>
+</Solution>

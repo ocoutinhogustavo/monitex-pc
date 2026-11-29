@@ -1,0 +1,24 @@
+name: CI
+
+# Compila e roda os testes automatizados a cada push e pull request.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Testes
+        run: dotnet test tests/Monitex.Testes -c Release
+      - name: Empacotamento (verifica que o pacote é gerado)
+        shell: pwsh
+        run: ./scripts/Empacotar.ps1

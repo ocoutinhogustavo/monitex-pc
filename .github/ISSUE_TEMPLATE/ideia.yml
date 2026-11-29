@@ -1,0 +1,15 @@
+name: Ideia ou melhoria
+description: Sugira um recurso ou uma melhoria
+labels: [melhoria]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema isso resolveria?
+      description: 'Exemplo: "meu PC engasga em jogos e o Monitex não mostra o FPS".'
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Como você imagina a solução?

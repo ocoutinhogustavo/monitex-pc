@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitex PC</title>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#20242c"/><polyline points="5,17 11,17 14,9 18,24 21,17 27,17" fill="none" stroke="#5eead4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span>Monitex PC</span>
+    </div>
+    <nav class="abas" role="tablist">
+      <button role="tab" data-aba="dashboard" aria-selected="true">Dashboard</button>
+      <button role="tab" data-aba="monitoramento">Monitoramento</button>
+      <button role="tab" data-aba="processos">Processos</button>
+      <button role="tab" data-aba="diagnosticos">Diagnósticos</button>
+      <button role="tab" data-aba="historico">Histórico</button>
+    </nav>
+    <div id="status" class="status" aria-live="polite">conectando…</div>
+  </header>
+
+  <main>
+    <section id="aba-dashboard" class="aba"></section>
+    <section id="aba-monitoramento" class="aba oculto"></section>
+    <section id="aba-processos" class="aba oculto"></section>
+    <section id="aba-diagnosticos" class="aba oculto"></section>
+    <section id="aba-historico" class="aba oculto"></section>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+</body>
+</html>

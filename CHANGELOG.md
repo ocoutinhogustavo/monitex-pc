@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 0.1.2
+
+- Configurador: opção "Criar atalhos na área de trabalho" (marcada por padrão; desmarcar remove os atalhos).
+
 ## 0.1.1
 
 - Logo do Monitex PC nos executáveis, no ícone da bandeja, na janela do configurador e no painel (favicon).

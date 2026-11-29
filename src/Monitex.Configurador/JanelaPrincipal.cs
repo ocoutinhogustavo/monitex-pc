@@ -24,7 +24,8 @@ public sealed class JanelaPrincipal : Form
 
     // Inicialização
     private readonly CheckBox _chkServico = Caixa("Iniciar a coleta junto com o Windows (serviço)"),
-        _chkAgente = Caixa("Mostrar o ícone na bandeja ao entrar no Windows (agente: atalho e janelas travadas)");
+        _chkAgente = Caixa("Mostrar o ícone na bandeja ao entrar no Windows (agente: atalho e janelas travadas)"),
+        _chkAtalhos = Caixa("Criar atalhos na área de trabalho (\"Monitex PC\" e \"Monitex PC - Configurações\")");
 
     // Painel e atalho
     private readonly NumericUpDown _porta = Numero(1024, 65535, 0);
@@ -87,7 +88,7 @@ public sealed class JanelaPrincipal : Form
         _lblAviso.ForeColor = Color.FromArgb(150, 90, 0);
         t.Controls.Add(_lblAviso);
 
-        _btnInstalar.Click += (_, _) => Executar("Instalando...", () => Instalador.Instalar(new(_chkServico.Checked, _chkAgente.Checked)), "Instalado.");
+        _btnInstalar.Click += (_, _) => Executar("Instalando...", () => Instalador.Instalar(new(_chkServico.Checked, _chkAgente.Checked, _chkAtalhos.Checked)), "Instalado.");
         _btnServico.Click += (_, _) => Executar("Aguarde...", () => { if (_estado?.ServicoRodando == true) Instalador.PararServico(); else Instalador.IniciarServico(); }, "Pronto.");
         _btnPainel.Click += (_, _) => Instalador.AbrirPainel((int)_porta.Value);
         _btnDesinstalar.Click += (_, _) => Desinstalar();
@@ -118,6 +119,9 @@ public sealed class JanelaPrincipal : Form
         t.Controls.Add(Nota("Desligado: a coleta só acontece se você iniciar o serviço manualmente (aba Instalação). Engasgos sem o serviço rodando não são registrados."));
         t.Controls.Add(_chkAgente);
         t.Controls.Add(Nota("O agente é o ícone perto do relógio: atalho de marcação e detecção de janelas \"Não respondendo\". Sem ele, o resto continua funcionando."));
+        t.Controls.Add(Titulo("Atalhos"));
+        t.Controls.Add(_chkAtalhos);
+        t.Controls.Add(Nota("Os atalhos do menu Iniciar são sempre criados. Desmarcar e aplicar remove os da área de trabalho."));
         return p;
     }
 
@@ -229,6 +233,7 @@ public sealed class JanelaPrincipal : Form
         _lblDados.Text = $"Dados: {e.BytesDados / 1048576.0:F0} MB em {Configuracao.PastaDados}";
         _chkServico.Checked = !e.Instalado || e.ServicoAutomatico;
         _chkAgente.Checked = !e.Instalado || e.AgenteNoLogin;
+        _chkAtalhos.Checked = !e.Instalado || e.AtalhosAreaDeTrabalho;
 
         _btnInstalar.Text = e.Instalado ? "Atualizar / reinstalar" : "Instalar";
         _btnInstalar.Enabled = e.PacoteDisponivel;
@@ -247,7 +252,7 @@ public sealed class JanelaPrincipal : Form
         var cfg = LerTela();
         var erros = cfg.Validar();
         if (erros.Count > 0) { MessageBox.Show(this, string.Join("\n", erros), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-        Executar("Aplicando...", () => Instalador.Aplicar(cfg, new(_chkServico.Checked, _chkAgente.Checked)),
+        Executar("Aplicando...", () => Instalador.Aplicar(cfg, new(_chkServico.Checked, _chkAgente.Checked, _chkAtalhos.Checked)),
             _estado?.Instalado == true ? "Configuração aplicada (serviço reiniciado)." : "Configuração salva; vale a partir da instalação.");
     }
 

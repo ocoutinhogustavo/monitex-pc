@@ -113,7 +113,7 @@ mantido, a menos que você peça para apagar.
 | Aba | O que dá para ajustar |
 |---|---|
 | Histórico | Dias de dados detalhados e de resumos, com estimativa de espaço (~85 MB por dia de detalhe, medido) |
-| Inicialização | Iniciar a coleta com o Windows; mostrar o ícone na bandeja ao entrar |
+| Inicialização | Iniciar a coleta com o Windows; mostrar o ícone na bandeja ao entrar; atalhos na área de trabalho |
 | Painel e atalho | Porta do painel; combinação de teclas para marcar engasgos |
 | Detecção | Ligar/desligar sensores e ETW; limites de congelamento, CPU, RAM, disco, DPC, VRAM e temperatura máxima da CPU |
 

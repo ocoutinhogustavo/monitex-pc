@@ -2,7 +2,7 @@
 //
 // Sem argumentos: abre a janela (pede administrador).
 // Linha de comando (para automação e testes):
-//   --instalar [--sem-servico-automatico] [--sem-agente]
+//   --instalar [--sem-servico-automatico] [--sem-agente] [--sem-atalhos]
 //   --desinstalar [--apagar-dados] [--interativo]
 //   --aplicar                      reaplica o config.json atual (reinicia o serviço)
 //   --estado                       imprime a situação (não exige administrador)
@@ -52,7 +52,7 @@ internal static class Program
 
             if (args.Contains("--instalar"))
             {
-                Instalador.Instalar(new OpcoesInicio(!args.Contains("--sem-servico-automatico"), !args.Contains("--sem-agente")));
+                Instalador.Instalar(new OpcoesInicio(!args.Contains("--sem-servico-automatico"), !args.Contains("--sem-agente"), !args.Contains("--sem-atalhos")));
                 return 0;
             }
             if (args.Contains("--desinstalar"))
@@ -74,7 +74,7 @@ internal static class Program
                 var (cfg, erro) = Monitex.Config.Configuracao.Carregar();
                 if (erro is not null) throw new InvalidOperationException(erro);
                 var e = Instalador.Estado();
-                Instalador.Aplicar(cfg, new OpcoesInicio(e.ServicoAutomatico, e.AgenteNoLogin));
+                Instalador.Aplicar(cfg, new OpcoesInicio(e.ServicoAutomatico, e.AgenteNoLogin, e.AtalhosAreaDeTrabalho));
                 return 0;
             }
 

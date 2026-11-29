@@ -1,7 +1,7 @@
 <Project>
   <!-- Versão única do Monitex PC. Nos releases do GitHub é substituída pela tag (ex.: v0.2.0 -> 0.2.0). -->
   <PropertyGroup>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <Product>Monitex PC</Product>
     <Company>Monitex</Company>
     <Copyright>MIT License</Copyright>

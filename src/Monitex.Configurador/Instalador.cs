@@ -7,11 +7,11 @@ using Monitex.Config;
 
 namespace Monitex.Configurador;
 
-public sealed record OpcoesInicio(bool ServicoAutomatico = true, bool AgenteNoLogin = true);
+public sealed record OpcoesInicio(bool ServicoAutomatico = true, bool AgenteNoLogin = true, bool AtalhosAreaDeTrabalho = true);
 
 public sealed record EstadoInstalacao(
     bool Instalado, string StatusServico, bool ServicoRodando, bool ServicoAutomatico, bool AgenteNoLogin, bool AgenteRodando,
-    string? VersaoInstalada, string? VersaoPacote, bool PacoteDisponivel, bool PawnIOInstalado, long BytesDados, bool LegadoPresente, bool Administrador);
+    string? VersaoInstalada, string? VersaoPacote, bool PacoteDisponivel, bool PawnIOInstalado, long BytesDados, bool LegadoPresente, bool Administrador, bool AtalhosAreaDeTrabalho);
 
 /// <summary>
 /// Instala, atualiza, configura e remove o Monitex PC. Toda alteração no sistema passa por aqui.
@@ -33,6 +33,10 @@ public static class Instalador
     public static string ExeServico => Path.Combine(PastaInstalacao, "servico", "Monitex.Servico.exe");
     public static string ExeAgente => Path.Combine(PastaInstalacao, "agente", "Monitex.Agente.exe");
     public static string ExeConfigurador => Path.Combine(PastaInstalacao, "configurador", "Monitex.Configurador.exe");
+    /// <summary>Área de trabalho do usuário que executa o configurador (o mesmo da chave Run do agente).</summary>
+    public static string PastaAreaDeTrabalho => Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+    private static string AtalhoDesktopPainel => Path.Combine(PastaAreaDeTrabalho, $"{NomeExibicao}.url");
+    private static string AtalhoDesktopConfig => Path.Combine(PastaAreaDeTrabalho, $"{NomeExibicao} - Configurações.lnk");
     public static string PastaMenuIniciar => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), NomeExibicao);
 
     /// <summary>Pasta do pacote baixado (onde está este configurador, com servico\ e agente\ ao lado).</summary>
@@ -70,7 +74,8 @@ public static class Instalador
             Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PawnIO") is not null,
             TamanhoPasta(Configuracao.PastaDados),
             ServicoExiste(NomeLegado) || Directory.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), NomeLegado)),
-            Administrador);
+            Administrador,
+            File.Exists(AtalhoDesktopPainel));
     }
 
     // ------------------------------------------------------------------ instalar / atualizar
@@ -108,7 +113,7 @@ public static class Instalador
         Sc($"failure {NomeServico} reset= 86400 actions= restart/60000/restart/60000//"); // reinicia se cair (até 2x/dia)
 
         DefinirAgenteNoLogin(opcoes.AgenteNoLogin);
-        CriarAtalhos(cfg.Porta);
+        CriarAtalhos(cfg.Porta, opcoes.AtalhosAreaDeTrabalho);
         RegistrarDesinstalacao();
 
         Log("iniciando o serviço...");
@@ -136,7 +141,7 @@ public static class Instalador
 
         Sc($"config {NomeServico} start= {(opcoes.ServicoAutomatico ? "auto" : "demand")}");
         DefinirAgenteNoLogin(opcoes.AgenteNoLogin);
-        CriarAtalhos(cfg.Porta);
+        CriarAtalhos(cfg.Porta, opcoes.AtalhosAreaDeTrabalho);
 
         Log("reiniciando o serviço para aplicar...");
         PararServico();
@@ -159,6 +164,7 @@ public static class Instalador
         EncerrarAgentes();
         DefinirAgenteNoLogin(false);
         if (Directory.Exists(PastaMenuIniciar)) Directory.Delete(PastaMenuIniciar, true);
+        RemoverAtalhosAreaDeTrabalho();
         Registry.LocalMachine.DeleteSubKeyTree(ChaveDesinstalar, throwOnMissingSubKey: false);
 
         if (apagarDados && Directory.Exists(Configuracao.PastaDados))
@@ -262,23 +268,44 @@ public static class Instalador
         foreach (var p in Process.GetProcessesByName("Monitex.Agente")) { try { p.Kill(); p.WaitForExit(5000); } catch { } }
     }
 
-    private static void CriarAtalhos(int porta)
+    private static void CriarAtalhos(int porta, bool areaDeTrabalho)
     {
         Directory.CreateDirectory(PastaMenuIniciar);
-        File.WriteAllText(Path.Combine(PastaMenuIniciar, $"{NomeExibicao} - Painel.url"),
-            $"[InternetShortcut]\r\nURL=http://localhost:{porta}/\r\nIconFile={ExeAgente}\r\nIconIndex=0\r\n");
+        CriarAtalhoPainel(Path.Combine(PastaMenuIniciar, $"{NomeExibicao} - Painel.url"), porta);
+        CriarAtalhoConfigurador(Path.Combine(PastaMenuIniciar, $"{NomeExibicao} - Configurações.lnk"));
+        if (areaDeTrabalho)
+        {
+            CriarAtalhoPainel(AtalhoDesktopPainel, porta);
+            CriarAtalhoConfigurador(AtalhoDesktopConfig);
+            Log("atalhos criados na área de trabalho");
+        }
+        else RemoverAtalhosAreaDeTrabalho();
+    }
+
+    private static void RemoverAtalhosAreaDeTrabalho()
+    {
+        foreach (var a in new[] { AtalhoDesktopPainel, AtalhoDesktopConfig })
+            if (File.Exists(a)) { File.Delete(a); Log($"removido atalho {Path.GetFileName(a)}"); }
+    }
+
+    /// <summary>Atalho para o painel no navegador, com a logo (ícone do agente).</summary>
+    private static void CriarAtalhoPainel(string caminho, int porta) =>
+        File.WriteAllText(caminho, $"[InternetShortcut]\r\nURL=http://localhost:{porta}/\r\nIconFile={ExeAgente}\r\nIconIndex=0\r\n");
+
+    private static void CriarAtalhoConfigurador(string caminho)
+    {
         try
         {
             // .lnk via WScript.Shell (COM). Se falhar, o configurador continua acessível pela pasta de instalação.
             var tipo = Type.GetTypeFromProgID("WScript.Shell")!;
             dynamic shell = Activator.CreateInstance(tipo)!;
-            dynamic lnk = shell.CreateShortcut(Path.Combine(PastaMenuIniciar, $"{NomeExibicao} - Configurações.lnk"));
+            dynamic lnk = shell.CreateShortcut(caminho);
             lnk.TargetPath = ExeConfigurador;
             lnk.WorkingDirectory = Path.GetDirectoryName(ExeConfigurador);
             lnk.Description = "Instalar, configurar ou remover o Monitex PC";
             lnk.Save();
         }
-        catch (Exception e) { Log("aviso: atalho do configurador não criado: " + e.Message); }
+        catch (Exception e) { Log($"aviso: atalho {Path.GetFileName(caminho)} não criado: {e.Message}"); }
     }
 
     private static void RegistrarDesinstalacao()

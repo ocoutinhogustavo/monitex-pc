@@ -30,6 +30,8 @@ Registrar 'Instalar' ($c -eq 0 -and $e.Instalado -and $e.ServicoRodando -and $e.
 Registrar 'Instalação antiga removida' (-not (Get-Service MonitorPC -ErrorAction SilentlyContinue) -and -not (Test-Path "$env:ProgramFiles\MonitorPC")) "havia legado: $legadoAntes"
 Registrar 'Dados migrados' (Test-Path "$env:ProgramData\Monitex\monitex.db") 'monitex.db presente'
 Registrar 'Entrada em Aplicativos instalados' (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Monitex') ''
+$desk = [Environment]::GetFolderPath('DesktopDirectory')
+Registrar 'Atalhos na área de trabalho' ((Test-Path "$desk\Monitex PC.url") -and (Test-Path "$desk\Monitex PC - Configurações.lnk")) $desk
 Registrar 'Atalhos no menu Iniciar' ((Get-ChildItem "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Monitex PC" -ErrorAction SilentlyContinue).Count -eq 2) ''
 $api = EsperarApi 47800
 Registrar 'Painel responde na porta padrão' ($null -ne $api) "retenção $($api.configuracao.diasDetalhado) dias"
@@ -58,7 +60,7 @@ $c = Rodar @('--desinstalar')
 Start-Sleep 2
 Registrar 'Desinstalar' ($c -eq 0 -and -not (Get-Service Monitex -ErrorAction SilentlyContinue) -and -not (Test-Path "$env:ProgramFiles\Monitex") -and -not (Get-Process Monitex.Agente -ErrorAction SilentlyContinue)) "exit $c"
 Registrar 'Desinstalar manteve os dados' (Test-Path "$env:ProgramData\Monitex\monitex.db") ''
-Registrar 'Desinstalar limpou registro e atalhos' (-not (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Monitex') -and -not (Test-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Monitex PC") -and $null -eq (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Monitex.Agente' -ErrorAction SilentlyContinue)) ''
+Registrar 'Desinstalar limpou registro e atalhos' (-not (Test-Path "$desk\Monitex PC.url") -and -not (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Monitex') -and -not (Test-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Monitex PC") -and $null -eq (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Monitex.Agente' -ErrorAction SilentlyContinue)) ''
 
 # ---------- 5. reinstalar
 $c = Rodar @('--instalar')
